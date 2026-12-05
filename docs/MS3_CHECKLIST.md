@@ -9,7 +9,7 @@ Status: ✅ done · 🟡 in progress · ⬜ to do.
 | Requirement | Where | Status | Notes |
 |---|---|---|---|
 | Notebook: EDA, baseline model and its results | `notebooks/ms3.ipynb` | ✅ | Runs offline with embedded data and fit code. §1 discloses prior test access and limits of the archived inputs. |
-| Slides PDF, numbered, one point per slide, readable plots | `Milestone 3/SnowPredict_MS3.pdf` (git-ignored), built by `scripts/build_ms3_slides.py` | 🟡 | Draft, 16 slides with speaker notes. Group to rewrite text and fill in who does what (slide 16) |
+| Slides PDF, numbered, one point per slide, readable plots | `Milestone 3/SnowPredict_MS3.pdf` (git-ignored), built by a local slide script (git-ignored) | 🟡 | Draft, 16 slides with speaker notes. Group to rewrite text and fill in who does what (slide 16) |
 | Presentation booked with our TF; speaking parts split | — | ⬜ | Group |
 | One member uploads slides + notebook to Canvas | — | ⬜ | Group |
 

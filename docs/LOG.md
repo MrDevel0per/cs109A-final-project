@@ -238,3 +238,7 @@ Throwaway probe outputs were in the session scratchpad, not the repo. The querie
 
 **Next**
 - Group rewrites slide text, fills in owners on slide 16, splits the speaking parts.
+
+## 2026-12-05 — Slide scripts made local-only
+
+- Removed `scripts/ms3_slide_data.py` and `scripts/build_ms3_slides.py` from the repo at the user's request. Both stay on the local machine and are now git-ignored, like the deck they build. `figures/slides/` stays in the repo.

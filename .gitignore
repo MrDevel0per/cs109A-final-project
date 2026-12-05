@@ -18,8 +18,10 @@ Milestone 2/
 # human-voice (antislop) writing skill — local agent tooling, not project code (user, 2026-12-04).
 # Already covered by .claude/ above; listed explicitly so it stays ignored if that rule is narrowed.
 .claude/skills/human-voice/
-# Milestone 3 slide deck — kept out of the public repo like Milestone 2/ (2026-12-04). Rebuild: scripts/build_ms3_slides.py
+# Milestone 3 slide deck — kept out of the public repo like Milestone 2/ (2026-12-04).
 Milestone 3/SnowPredict_MS3.pptx
 Milestone 3/SnowPredict_MS3.pdf
-# Intermediate numbers for the slides (pickle); regenerate with scripts/ms3_slide_data.py
+# Slide build scripts and their intermediate pickle — local only, kept out of the public repo (user, 2026-12-05)
+scripts/build_ms3_slides.py
+scripts/ms3_slide_data.py
 data/processed/ms3_slide_data.pkl
