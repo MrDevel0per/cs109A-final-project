@@ -410,3 +410,22 @@ both pinned reanalysis products have a five-day publication delay; daily output 
 precipitation in mm and sunshine in seconds. The documented fixed-offset handling ignores DST changes inside a response. This supports the current
 unit conversions and notebook 03's cached standard-time interpretation; the older 01b/DATA_SOURCES §5 claim that these responses switch at DST is inaccurate.
 The primary target is still a station/composite observation, not resort-wide piste quality.
+
+## 9. Milestone 3 validation checks (2026-12-04)
+
+Ridge on reference error scored 12.54, 18.69 and 36.07 cm MAE at Aspen, Brighton and Heavenly. The same rows gave 12.54, 18.65 and 36.18 cm for the reference. Heavenly's ridge minus reference MAE ranged from −1.44 to +1.53 cm across the four validation winters. The full lasso fits kept four columns per resort, with three shared names. At the alpha selected in §3, refitting on the training side of each `winter_folds(TRAIN[resort])` split gave 4–7 nonzero coefficients in Aspen, 5–7 in Brighton and 4–6 in Heavenly.
+
+Each sensitivity fit retunes ridge and compares it with a retuned main-input fit on the same dates when coverage differs. MAE is in centimetres. Each row uses the 2017–2020 validation block.
+
+| Input check | Aspen | Brighton | Heavenly |
+|---|---|---|---|
+| Five-day weather delay, 725 dates each | 12.54 → 12.88 | 18.69 → 18.46 | 36.07 → 35.98 |
+| Past-only gap fill, 725 dates each | 12.54 → 12.54 | 18.69 → 18.69 | 36.07 → 36.07 |
+| Original SNOTEL inputs, matched dates | 12.34 → 12.37 (604) | 19.99 → 19.13 (683) | 37.98 → 37.95 (679) |
+| Calendar and SNOTEL only, 725 dates each | 12.54 → 14.38 | 18.69 → 19.50 | 36.07 → 36.21 |
+
+The initial lag used dates in the modelling table, which starts October 2 each winter and dropped 20 validation dates at each resort. The revised lookup uses the full daily calendar. The current water year's totals are zero if the last available date is in September.
+
+For the originals check, the station inputs are `SNWD_nrcs_orig` and `WTEQ_nrcs_orig` in source inches. Depth in [−4, 0) is set to zero. We discard depth outside [−4, 400] and SWE outside [0, 100]. When same-day accepted depth is available, SWE of at least 1 inch that exceeds depth is discarded. Depth and SWE are checked against the median of their last seven accepted readings. Deviations above 40 and 15 inches respectively are dropped, with at least two accepted readings required and a reset after more than 30 days. This rule can accept a prolonged error after the reset. Both snow checks carry accepted readings forward for up to three days. The originals run rebuilds all nine retained SNOTEL predictors, including depth and SWE peaks, while evaluation targets and training climatology use the main NRCS series.
+
+To reproduce the input tables from the cached requests defined in `src/sources.py`, run `uv run python scripts/package_ms3.py` from the repo root. Then run all cells of `notebooks/ms3.ipynb`. Section 4 gives the fit code, counts and scores. The 2021–2026 test winters are absent from the notebook data.
