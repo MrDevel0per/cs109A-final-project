@@ -6,12 +6,11 @@ Leakage contract (enforced by tests/test_modeltable.py):
     nothing in a feature row; this is tested by truncating and by perturbing the future. Upstream steps that use later
     information (NRCS's after-the-fact edits, which <=3-day gaps get filled) are listed in the notebook's leakage
     section (D-024, CODE_AUDIT A-02/A-03);
-  * the ONLY forward-looking operation in the project is `labels()`, which looks up the target at t + HORIZON;
+  * `labels()` looks up the target at t + HORIZON;
   * the only fitted object here is `climatology()`, which takes an explicit list of winters and ignores all others.
 
 Conventions (AGENTS.md): SNOTEL SNWD dated d = end-of-day-d reading; Open-Meteo daily values dated d are local-calendar-
-day aggregates (timezone=auto). Weather dated d pairs with SNWD dated d, so on issue date t the forecaster knows
-weather through day t and the end-of-day-t snow reading.
+day aggregates (timezone=auto). The hindcast pairs weather dated d with the end-of-day snow reading dated d.
 """
 from __future__ import annotations
 
@@ -129,7 +128,7 @@ def build_features(d: pd.DataFrame) -> pd.DataFrame:
     ang = 2 * np.pi * idx.day_of_year.to_numpy() / 365.25
     f["doy_sin"], f["doy_cos"] = np.sin(ang), np.cos(ang)
 
-    # SNOTEL state at t (cleaned; causal <=3-day forward fill allowed as a feature, D-022)
+    # SNOTEL state at t
     f["snwd_t"] = d["snwd"]
     f["wteq_t"] = d["wteq"]
     f["snwd_t_imputed"] = d["snwd_imputed"].astype(float)
@@ -167,7 +166,7 @@ FEATURE_DOCS = [
     (r"dowy", "calendar", "—", "days since Oct 1 of the water year, at issue date t", "d"),
     (r"target_dowy", "calendar", "—", "dowy + 30 (the target's day of season; used to look up climatology)", "d"),
     (r"doy_(sin|cos)", "calendar", "—", "sin/cos of 2π·day-of-year/365.25", "—"),
-    (r"snwd_t", "snow state", "SNOTEL", "snow depth at end of day t (cleaned; ≤3-day causal fill allowed)", "cm"),
+    (r"snwd_t", "snow state", "SNOTEL", "snow depth at end of day t (may be forward-filled)", "cm"),
     (r"wteq_t", "snow state", "SNOTEL", "snow-water equivalent at end of day t", "cm"),
     (r"snwd_t_imputed", "snow state", "SNOTEL", "1 if snwd_t was forward-filled (D-022)", "0/1"),
     (r"d_snwd_(\d+)", "snow state", "SNOTEL", "snwd_t − snwd_(t−k)", "cm"),
@@ -196,8 +195,8 @@ FEATURE_DOCS = [
 ]
 
 
-def feature_dictionary(columns) -> pd.DataFrame:
-    """One documented row per feature column; raises KeyError for an undocumented column."""
+def feature_dictionary(columns, *, strict: bool = True) -> pd.DataFrame:
+    """Return documented features. With strict=True, reject unknown columns."""
     rows = []
     for col in columns:
         for pat, group, source, definition, unit in FEATURE_DOCS:
@@ -207,6 +206,8 @@ def feature_dictionary(columns) -> pd.DataFrame:
                 rows.append((col, group, source, re.sub(r"\bk\b", k, definition) if k else definition, unit))
                 break
         else:
+            if not strict:
+                continue
             raise KeyError(f"feature {col!r} has no FEATURE_DOCS entry")
     return pd.DataFrame(rows, columns=["column", "group", "source", "definition", "unit"])
 

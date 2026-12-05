@@ -15,7 +15,7 @@ tuning and robustness experiments below are later work.
 | Requirement | Where | Status | Notes |
 |---|---|---|---|
 | 8–10 min presentation + Q&A (25 min total), every member presents | — | ⬜ | Schedule with the TF. Split speaking time roughly equally |
-| Slides PDF, numbered, one point per slide, readable plots | `slides/` (to create) | ⬜ | |
+| Slides PDF, numbered, one point per slide, readable plots | `Milestone 2/SnowPredict_MS2.pptx` | 🟡 | Deck exists as .pptx; PDF export not in repo |
 | Notebook (.ipynb) that gets, loads and cleans the data | `notebooks/snowpredict.ipynb` | ✅ | One notebook (D-042), in the spec's order, runs offline top to bottom; explicit revised-question cell in §5. Re-run before submitting |
 | Revised proposal PDF, 1–2 pages | `docs/` (to create) | ⬜ | |
 | One member uploads all three to Canvas | — | ⬜ | |

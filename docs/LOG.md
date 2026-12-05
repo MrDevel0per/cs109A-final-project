@@ -187,3 +187,54 @@ Throwaway probe outputs were in the session scratchpad, not the repo. The querie
 
 **Next**
 - Group read-through of the new sentences before submission.
+
+## 2026-12-04 — Milestone 3 kickoff
+**Done**
+- Saved the Milestone 3 spec to `Milestone 3/Milestone 3.md` (git-ignored, like `Original Proposal/`, D-013). Due Sat 2026-12-05, 9:59 pm ET.
+- Copied the `human-voice` writing-check skill into `.claude/skills/` (local only; `.claude/` is git-ignored) to check slide and notebook prose.
+- Moved the MS2 deck to `Milestone 2/SnowPredict_MS2.pptx` (it had been dropped in the MS3 folder); `Milestone 2/` is git-ignored.
+- Gap review against the spec: data, cleaning, modelling table, split and the three reference baselines are done (MS2). Missing: EDA on the
+  cleaned table, a trained baseline model (ridge, per resort) with validation results, a pipeline description, slides PDF, MS3 checklist.
+
+- Decisions D-045 to D-050 with Owen. New `src/baseline.py` (reference forecast, `fit_predict`, whole-winter CV, scores, weather lag),
+  `tests/test_baseline.py` (3 tests; a deliberate leak of test-winter depths into climatology makes the leakage test fail),
+  `notebooks/ms3.ipynb` (runs offline in ~15 s), `data/processed/ms3_validation_scores.csv`, `figures/ms3_*.png`, `docs/MS3_CHECKLIST.md`.
+
+**Learned**
+- RidgeCV's default (leave-one-out) tuning picked small alphas and scored 20.4 cm at Aspen against the reference's 12.5. Tuned on whole
+  winters it picks alpha in the thousands and ties the reference. Another instance of D-033.
+- Individual feature correlations with the reference's error stay under 0.3 in magnitude. Recent snowfall is associated with overprediction. The full lasso fits keep four features at each resort, with three shared names.
+- Dropping the gauge totals brings back Aspen validation rows (676 → 725), not only test rows as first thought.
+- Heavenly's 2017 peak (371 cm) is the deepest since 2000; 2019 reached 295 cm. All forecasts there are too shallow on validation.
+
+**Next**
+- Independent review of the notebook and module; Owen runs a Codex review. Slides. Random forest (D-050).
+
+## 2026-12-04 — Milestone 3 notebook review
+
+- Ran every MS3 code cell in a fresh IPython session in a scratch copy. The scores CSV and seven figures matched byte for byte. All 62 tests passed, and the raw verifier found zero problems in 135 files. Checked the rendered notebook's contents links, ran `human-voice` on the rendered prose and read the captions against their outputs.
+- Reproduced the gap-selection look-ahead from audit A-02. The current notebook should call the experiment a retrospective hindcast and disclose the earlier exploratory test access from D-039.
+- Recreated the weather lag on the full daily calendar, compared ridge fits with and without weather, and checked lasso feature selection across folds. The results and reproduction commands are in `DATA_SOURCES.md` §9. The reported ridge and reference MAEs are close, while lasso's selected columns vary across folds.
+- The notebook, analysis code and saved outputs are unchanged. Before submission, correct the availability and validation claims, revise the monthly-error caption and reconcile D-024 with the pending NRCS-originals run.
+
+## 2026-12-04 — Standalone MS3 notebook
+
+- Embedded the cleaned development data, alternative feature tables and fit routines in `ms3.ipynb`. Kept the four plots that support the model or explain its performance. Tests, packaging and input preparation stay in the repo.
+- Reused fold climatologies across models and alphas, selected documented predictors and checked MS2 reference parity outside the notebook. The standalone run reproduced the primary validation scores.
+- Scored the full-calendar weather lag, the past-only gap fill and the original station inputs on matched dates. The past-only fill leaves MAE unchanged to two decimals. Original readings lose 42–121 validation dates per resort. See `DATA_SOURCES.md` §9.
+
+## 2026-12-04 — MS3 chart polish
+
+- Styled the four notebook plots and their PNG exports. The ridge plot now shows MAE improvement over the seasonal reference on the same folds. The tables use aligned numbers and consistent headers.
+- Reran the standalone notebook and checked the plots and score export.
+
+## 2026-12-04 — Milestone 3 slide deck (draft)
+
+- `scripts/ms3_slide_data.py` runs every code cell of `notebooks/ms3.ipynb` headlessly and saves the plotted numbers to `data/processed/ms3_slide_data.pkl` (git-ignored). `scripts/build_ms3_slides.py` redraws the charts in the deck's style (`figures/slides/`) and writes `Milestone 3/SnowPredict_MS3.pptx` and `.pdf`. Every number on a slide and in the speaker notes is read from that pickle, so it traces to the notebook. Checked against `ms3_validation_scores.csv` before building.
+- 16 slides in the order the MS3 spec suggests: recap, EDA (3), reference, decisions D-046 and D-047, baseline, tuning, results, misses by month and by winter, input checks, pipeline, next steps and TF questions. Speaker notes come to about 1,340 words, roughly 9 minutes.
+- Design moved away from the MS2 dark template: warm off-white page, Georgia titles, Helvetica Neue text, rules instead of cards. Resort colours (Aspen `#2964A0`, Brighton `#B8671E`, Heavenly `#118C72`) pass the dataviz palette validator on the page colour. One accent (`#B42A45`) marks ridge on error throughout.
+- Homebrew LibreOffice finds fonts through fontconfig and silently swapped in Linux Libertine. The build points fontconfig at the macOS font folders; the PDF now embeds Georgia and Helvetica Neue.
+- Slide 2's speaker notes disclose the earlier exploratory test access (D-039).
+
+**Next**
+- Group rewrites slide text, fills in owners on slide 16, splits the speaking parts.
