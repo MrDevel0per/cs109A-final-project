@@ -67,20 +67,51 @@ def nan_run_lengths(s: pd.Series) -> pd.Series:
 
 
 def ffill_short_gaps(s: pd.Series, max_gap: int) -> tuple[pd.Series, pd.Series]:
-    """CAUSAL gap fill: per station, forward-fill (carry the last valid value) across INTERIOR NaN runs of
-    length <= max_gap. Runs longer than max_gap stay entirely NaN (never partially filled); leading and
-    trailing NaNs stay NaN. Returns (filled series, imputed mask).
-
-    Every filled VALUE equals the last observation at or before that date, so it carries no future
-    information and is safe to use as a feature. (Whether a gap qualifies — "it ends within max_gap days" —
-    is decided from the missingness pattern; no future values enter the fill.)
-    """
+    """Fill short interior gaps using the last reading. Gap selection needs future dates (D-022)."""
     runs = nan_run_lengths(s)
     ffilled = s.groupby(level="station").ffill()
     bfilled = s.groupby(level="station").bfill()           # only used to test "a later value exists"
     interior = s.isna() & ffilled.notna() & bfilled.notna()
     imputed = interior & (runs <= max_gap)
     return s.where(~imputed, ffilled), imputed
+
+
+def _filter_original_snow(s: pd.Series, threshold: float) -> pd.Series:
+    """Reject jumps from the last seven accepted readings. Reset after a 30-day gap."""
+    accepted = np.full(len(s), np.nan)
+    history = []
+    for day, value in enumerate(s.to_numpy(dtype=float)):
+        if np.isnan(value):
+            continue
+        if history and day - history[-1] > 30:
+            history.clear()
+        if len(history) >= 2 and abs(value - np.median(accepted[history[-7:]])) > threshold:
+            continue
+        accepted[day] = value
+        history.append(day)
+    return pd.Series(accepted, index=s.index)
+
+
+def station_inputs(clean: pd.DataFrame, *, originals: bool = False) -> pd.DataFrame:
+    """Rebuild the snow inputs for MS3. Fill up to three days from the last accepted value."""
+    out = clean.sort_values(["station", "date"]).copy()
+    if originals:
+        depth = out.SNWD_nrcs_orig.where(out.SNWD_nrcs_orig.between(-4, 400)).clip(lower=0)
+        swe = out.WTEQ_nrcs_orig.where(out.WTEQ_nrcs_orig.between(0, 100))
+        station = out.station
+        depth = depth.groupby(station).transform(_filter_original_snow, threshold=40)
+        swe = swe.mask(depth.notna() & (swe >= 1) & (swe > depth))
+        swe = swe.groupby(station).transform(_filter_original_snow, threshold=15)
+        out["SNWD_cm"], out["WTEQ_cm"] = depth * IN_TO_CM, swe * IN_TO_CM
+        out["PRCP_mm"] = np.nan
+
+    for element in ("SNWD", "WTEQ"):
+        column, flag = f"{element}_cm", f"{element}_imputed"
+        observed = out[column] if originals else out[column].mask(out[flag])
+        filled = observed.groupby(out.station).ffill(limit=3)
+        out[column] = filled
+        out[flag] = observed.isna() & filled.notna()
+    return out
 
 
 def in_season(dates) -> np.ndarray:

@@ -23,6 +23,8 @@ The notebook reads cached raw data from `data/raw/` and runs offline by default 
 set it to `0` to download any missing file. It runs top to bottom in about 10 seconds.
 The target is station-measured depth near each resort; it does not measure groomed piste conditions or skiing quality.
 
+`notebooks/ms3.ipynb` runs on its own with the Python packages listed in its first section. It embeds the cleaned development data. To refresh those inputs from the repo's offline cache, run `uv run python scripts/package_ms3.py` and then run all cells in the notebook.
+
 ## Data lineage
 
 Every external request goes through `src/lineage.py`, which:
@@ -41,6 +43,7 @@ Every external request goes through `src/lineage.py`, which:
 | `docs/CODE_AUDIT.md` | correctness audit, requirement gaps, and recommended simplifications |
 | `AGENTS.md` | working rules for humans and AI assistants in this repo |
 | `notebooks/snowpredict.ipynb` | the Milestone 2 notebook: getting, understanding and cleaning the data, the modelling table, the revised question |
+| `notebooks/ms3.ipynb` | the Milestone 3 notebook: EDA of the modelling table, the ridge baseline, validation results, the modelling pipeline (D-045) |
 
 Docs written before 2026-11-10 cite "notebook 01 / 01b / 02 / 03"; those exploratory notebooks were merged into
 `snowpredict.ipynb` (D-042) and remain available at commit `eca1c57` (`git show eca1c57:notebooks/<name>.ipynb`).

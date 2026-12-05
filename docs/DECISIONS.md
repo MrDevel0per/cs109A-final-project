@@ -220,19 +220,19 @@ The ad-hoc exploratory `curl` probes in session 1 (pre-repo, results only in DAT
 - Both range tails flatten past their 99.9th percentiles.
 - The Stevens Pass heat dome (37 °C, 2021-06-29) is verified kept.
 
-## D-022 — Imputation (causal)
+## D-022 — Short interior gap fills for Milestone 2
 **Date:** 2026-11-10 (notebook §3.5; replaces the first draft's two-sided linear interpolation, which looked ahead)
 **Decision:**
 - Forward-fill interior gaps of ≤ 3 days in SNWD, WTEQ, TAVG, TMAX and TMIN, per station, flagged `*_imputed`. Longer gaps stay entirely NaN (never partially filled), as do leading and trailing gaps.
 - No precipitation imputation.
-- Filled values never contain future information, so they are safe as features.
+- Filled values come from the past. The rule uses future missingness to select gaps.
 - **Imputed target rows are excluded from training labels and evaluation.**
 
 **Evidence:**
 - 88 % of snow-depth gaps are ≤ 3 days (44 % of gap-days); longer gaps (up to 79 days) are left NaN.
-- Causality is unit-tested (`tests/test_clean.py`).
+- The original test checks which value is copied. The prefix tests added in D-052 check the new past-only rule.
 
-**Caveat:** no future *value* ever enters a filled cell. But deciding *whether* a gap qualifies ("it ends within 3 days") uses the missingness pattern after day *t* (CODE_AUDIT A-02). A fully causal alternative, `ffill(limit=3)`, would also partially fill long gaps, so it was not used. The effect is small: it determines only which rows are filled, never what value they get. Replacing it with a fully causal rule is an open item for Milestone 3 (end of this file).
+**Caveat:** the rule needs later dates to know whether a gap ends within three days (CODE_AUDIT A-02). D-052 tests `ffill(limit=3)` separately. This entry records the approach used for the submitted Milestone 2 data.
 
 ## D-023 — Calendar and season labels
 **Date:** 2026-11-10 (notebook §3.1)
@@ -251,6 +251,8 @@ The ad-hoc exploratory `curl` probes in session 1 (pre-repo, results only in DAT
 - It approves values months later. Recent winters are mostly provisional (P), and there are no QA flags at all before about 2023.
 
 **Decision:** Milestone 3 includes a robustness run whose day-*t* features are rebuilt from `*_nrcs_orig` (the raw readings) instead of the edited values. **Every** SNOTEL-derived feature must be rebuilt (depth, SWE, their changes, season peak, station precipitation), not just today's depth (CODE_AUDIT A-03).
+
+**Implemented in D-052.** The station precipitation predictors had already been dropped in D-046.
 
 ## D-025 — Keep everything in the clean table
 **Date:** 2026-11-10 (notebook §3.6)
@@ -422,11 +424,81 @@ ordered submission notebook; A-01 for no further test-winter scoring; A-03 found
 **Decision:** (a). Nothing is imputed to keep rows beyond D-022's ≤ 3-day forward fill. Every model and baseline is scored on the same eligible rows.
 **Why:** an imputer is another fitted component that can leak or hide bad data. The losses are small (13,862 complete-case rows of 14,231 measured labels), except that SNOTEL precipitation gaps (`prcp_sum_7/30`) remove Aspen's whole 2021 winter. Dropping those two features (Open-Meteo precipitation covers them) is an open item below.
 
+## D-045 — Milestone 3 gets its own notebook; test winters stay closed
+**Date:** 2026-12-04 (Owen)
+**Context:** D-042 made one notebook for Milestone 2. The Milestone 3 spec asks for EDA on the cleaned data, a baseline model, its results and the pipeline.
+**Options:** (a) add sections to `snowpredict.ipynb`; (b) a new notebook that starts from `data/processed/model_table.parquet`.
+**Decision:** (b), `notebooks/ms3.ipynb`. The Milestone 2 notebook is left as it is and is the step that builds the table. Through Milestone 3, models are fit on train winters and scored on validation winters only; the test winters (2021–2026) are not scored or plotted (D-039).
+**Why:** the spec's EDA is of the cleaned data, which is what the table holds, and the Milestone 2 notebook already runs offline and was submitted.
+**Packaging update:** D-051 embeds the cleaned development data for submission.
+
+## D-046 — Drop the SNOTEL gauge totals `prcp_sum_7` and `prcp_sum_30`
+**Date:** 2026-12-04 (Owen; ms3 notebook §2.1)
+**Context:** audit A-04. These were the only features whose gaps removed rows. Aspen's gauge is missing days in several winters.
+**Options:** (a) keep them and lose the rows; (b) fill the gauge gaps; (c) drop them.
+**Decision:** (c). Open-Meteo precipitation over the same windows (`precip_sum_7`, `precip_sum_30`) has no gaps and stays in.
+**Why:** filling would add a fitted step that has to be checked for leakage (D-044), and the same signal is already in the table. Decided on row coverage, before any model was scored.
+**Evidence:** Aspen validation rows 676 → 725 (training rows unchanged: 2,165; Brighton and Heavenly unchanged). Every model and baseline is now scored on the same 725 validation rows per resort that Milestone 2 used. The audit counted Aspen's test-winter 2021 rows coming back too (Aspen complete rows over all splits 3,747 → 3,977).
+
+## D-047 — Baseline model: ridge regression on the reference's error
+**Date:** 2026-12-04 (Owen; ms3 notebook §3, `src/baseline.py`)
+**Context:** the Milestone 3 spec asks for a simple, interpretable baseline model that applies course methods. Persistence + climatological change (D-035, "the reference") beats both baselines in our question.
+**Options:** OLS (unstable with 24–27 near-duplicate feature pairs per resort); lasso; ridge; each fitted to depth or to the reference's error.
+**Decision:**
+- Ridge, one per resort, fitted to measured depth − reference. Forecast = reference + ridge, floored at 0 cm.
+- Ridge on depth itself and lasso on the error are reported next to it (Owen asked for the depth version).
+- Features standardised in the pipeline on training rows. Climatology is refitted on the training winters of every fit, including each CV fold (`tests/test_baseline.py` checks that held-out depths change no forecast).
+- alpha chosen by 5-fold whole-winter CV on training winters (ridge: 25 values, 0.1 to 1e5, log-spaced; lasso: 15 values, 0.01 to 31.6).
+- Metrics as D-043, plus MAE relative to the reference and MAE by target month.
+**Why ridge over lasso:** ridge shrinks coefficients on correlated features. The full lasso fits each keep four predictors, with three shared names. The fold fits keep 4–7 predictors and select different columns. Lasso stays in the comparison because its validation error is close to ridge's.
+**Evidence (validation winters 2017–2020, n = 725 per resort; `data/processed/ms3_validation_scores.csv`):**
+
+| MAE (cm) | Aspen | Brighton | Heavenly |
+|---|---|---|---|
+| climatology | 16.9 | 28.1 | 56.5 |
+| persistence | 24.1 | 31.7 | 44.0 |
+| persistence + clim. change | 12.5 | 18.7 | 36.2 |
+| ridge on depth | 15.3 | 19.9 | 37.6 |
+| ridge on error | 12.5 | 18.7 | 36.1 |
+| lasso on error | 12.3 | 18.8 | 36.3 |
+
+- CV picks large alphas for ridge on the error (3,162 / 10,000 / 17,783), so the correction is small (largest coefficient about 1 cm per sd). Ridge on depth picks 100–178.
+- Lasso keeps `d_snwd_7`, `snowfall_sum_7`, `pmsl_mean_30` at all three resorts, plus `precip_sum_30` (Aspen), `d_snwd_30` (Brighton), `snowfall_sum_30` (Heavenly).
+- Recent snowfall and depth gain lower the 30-day estimate. Settling is one possible explanation.
+- The features correlate with the reference's error at |r| < 0.3 on training winters (notebook §2.5).
+- **In-sample training errors (independent review, 2026-12-04).** Ridge learns from reference errors on training winters included in the climatology. A scratch run left each training winter out of its own climatology. Validation MAE was 12.57 / 18.72 / 36.13 cm for ridge and 12.35 / 18.71 / 36.33 cm for lasso, within 0.06 cm of the saved scores. We kept the simpler fit.
+
+## D-048 — No target transform
+**Date:** 2026-12-04 (ms3 notebook §2.4)
+**Decision:** model the reference's error in cm with no transform.
+**Evidence (training winters):** skew of the reference's error −0.24 / 0.21 / 0.53 and of depth itself −0.12 / 0.36 / 0.48 (Aspen / Brighton / Heavenly). Before checking we guessed the error would be less skewed than depth at Heavenly; it isn't, but both are mild.
+
+## D-049 — The 5-day reanalysis delay does not change the baseline (D-034)
+**Date:** 2026-12-04 (ms3 notebook §4.4, `baseline.lag_weather`)
+**Context:** D-034 asked for a sensitivity run with every weather feature lagged 5 days.
+**First run:** the lagged and unlagged fits used 705 validation dates per resort because the lookup used the modelling table. D-052 replaces this with a lookup on the full weather calendar.
+
+## D-050 — Final models fit the reference's error: ridge, lasso, random forest
+**Date:** 2026-12-04 (Owen; ms3 notebook §5)
+**Decision:** every final model uses the D-047 recipe (climatology per fit, reference, fit the error, floor at 0). Random forest tunes `max_depth`, `min_samples_leaf` and `max_features` with `n_estimators` = 500, on the same whole-winter folds. Models are chosen per resort on validation MAE; the test winters are scored once at the end (D-039, D-045).
+
+## D-051 — Submit a self-contained notebook
+**Date:** 2026-12-04 (Owen)
+**Context:** The submission can include only the notebook for the analysis. The draft imported local modules and read local Parquet files.
+**Options:** bundle a checkout or embed the development data and fit code.
+**Decision:** embed compressed Parquet tables and the fit code. The notebook starts from cleaned data. `scripts/package_ms3.py` rebuilds the embedded inputs from the offline repo, and automated tests stay under `tests/`.
+**Evidence:** Run All works with the notebook alone in a scratch directory. The embedded data stop at June 2020.
+
+## D-052 — Check the hindcast with delayed weather and past-only snow inputs
+**Date:** 2026-12-04 (MS3 review follow-up)
+**Context:** The weather shift lost early October dates. The primary MS2 inputs also include revisions from NRCS and use the interior-gap rule in D-022.
+**Options:** keep the restricted weather check, replace the primary dataset, or keep the primary comparison and run matched-date sensitivity fits.
+**Decision:** keep the primary MS2 comparison and run the sensitivity fits in notebook §4. Look up delayed weather on the full daily calendar. Water-year totals are zero until data from the new water year would have arrived. Retune ridge with past-only fills, with original SNOTEL readings, and with the SNOTEL and calendar predictors alone. The original-reading fit uses revised observations as its evaluation targets and to fit training climatology. Each comparison uses identical dates within the pair.
+**Why:** the full calendar preserves October coverage. Matched dates separate changes in forecasts from changes in which dates can be scored. The archived API responses contain original values, with no historical record of release timing.
+**Evidence:** `DATA_SOURCES.md` §9 gives the row counts, scores and original-reading rules.
+
 ---
 
-## Open for Milestone 3 (not yet decided)
-These come from `docs/CODE_AUDIT.md`. None has been adopted; the current notebook does not implement them.
-- **Fully causal gap filling** (A-02): a fill rule that depends only on how long a gap has lasted so far, replacing D-022's "gap ends within 3 days" rule.
-- **Drop `prcp_sum_7` / `prcp_sum_30` from the model inputs** (A-04): restores Aspen's 2021 winter (complete rows 3,747 → 3,977). The decision must be made on coverage, not test error.
-- **Robustness run from NRCS originals** (D-024, A-03): needs a causal QC for raw readings, because raw originals contain multi-day glitches (e.g. Brighton 208 in on a 10 in day, 2023-11-23).
-- **5-day weather lag sensitivity run** (D-034).
+## Open (not yet decided)
+- Choose the snow input policy for the final models. Compare the D-052 checks before freezing the evaluation protocol.
+- **Report a shorter horizon too?** (question for our TF, ms3 notebook §4.5).
