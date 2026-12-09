@@ -25,3 +25,5 @@ Milestone 3/SnowPredict_MS3.pdf
 scripts/build_ms3_slides.py
 scripts/ms3_slide_data.py
 data/processed/ms3_slide_data.pkl
+# Milestone 4 staff spec — course material, kept out of the public repo like the MS3 spec (D-013)
+Milestone 4/Milestone 4.md

@@ -242,3 +242,34 @@ Throwaway probe outputs were in the session scratchpad, not the repo. The querie
 ## 2026-12-05 — Slide scripts made local-only
 
 - Removed `scripts/ms3_slide_data.py` and `scripts/build_ms3_slides.py` from the repo at the user's request. Both stay on the local machine and are now git-ignored, like the deck they build. `figures/slides/` stays in the repo.
+
+## 2026-12-06 — Aspen 30-day forecast
+
+- Fetched and logged current-winter NRCS and Open-Meteo inputs for Kiln and Brumley. Dec 5 snow was
+  available at both, but the Nov 30 weather required by the tested five-day-lag fit was not yet published.
+- Refit the existing MS3 SNOTEL/calendar sensitivity model on training winters only and issued the 30-day
+  Jan 4 forecast. Added a rerunnable script and documented the coverage and forecast in DATA_SOURCES §10.
+  The held-out test winters were not scored or used to fit the model.
+- For a future run, check the reanalysis coverage again before using the five-day-lag fit.
+
+## 2026-12-08 — Milestone 4 main notebook (first pass)
+
+- Saved the MS4 spec to `Milestone 4/Milestone 4.md` (git-ignored, D-013) and started `docs/MS4_CHECKLIST.md`. The MS3 deck the group presented is in `Milestone 3/` (git-ignored).
+- New `cs1090a_ms4_main_group37.ipynb` at the repo root, written in the style of the course section notebooks (sec04 cross-validation loop, sec05 ridge/lasso pipelines, `sns.set_theme`). It starts from `data/processed/`, refits the MS3 ridge baseline, tunes ridge, lasso and a 500-tree random forest on five folds of whole training winters (climatology refit in each fold, D-047), chooses per resort on validation MAE (D-050), and has a §7 that refits on winters through 2020 and scores 2021–2026. `requirements.txt` is exported from `uv.lock`.
+- Ran §1–§6 only. §7 was checked by running it with the validation winters standing in for test rows, with outputs and figures discarded. The real test winters have not been scored.
+
+**Learned**
+- Validation MAE reproduces the MS3 deck exactly (ridge 12.54 / 18.69 / 36.07 cm; lasso 12.29 / 18.76 / 36.31 cm).
+- The random forest is best in whole-winter CV at all three resorts (gain over the reference 0.5–0.8 cm, shallow trees at Brighton and Heavenly), but 0.9–1.1 cm worse than the reference on the validation winters.
+- The validation rule chooses lasso at Aspen and ridge at Brighton and Heavenly. Brighton's ridge is 0.04 cm worse than the reference. No model beats the reference in all four validation winters.
+- Run time is about 3 minutes, nearly all of it forest tuning.
+
+**Next**
+- Group edits the notebook; decide whether the reference can be the chosen forecast where no model beats it, and the snow-input policy (D-052). Then freeze and run all once, which scores the test winters.
+- Rewrote the predictor definitions in `src/modeltable.py::FEATURE_DOCS` in plain words, one row per predictor (e.g. separate rows for daily high, low and mean temperature). Updated the 51 feature rows of `data/processed/model_table_columns.csv` to match; no data changed. The MS4 notebook prints these definitions under the importance plot and beside the coefficients.
+
+## 2026-12-08 — Test winters scored (D-053)
+
+- Froze the protocol (D-053: D-050 choice rule, NRCS-edited snow inputs) and ran the MS4 notebook top to bottom once, in 212 s, without errors. This is the one scoring of 2021–2026.
+- Test MAE, final model vs. reference: Aspen 10.81 vs. 11.30 cm, Brighton 22.63 vs. 23.25, Heavenly 31.30 vs. 31.52. Climatology: 14.05 / 36.53 / 50.96. The final model beats the reference in 5 of 6 test winters at Aspen and 4 of 6 at Brighton and Heavenly, and loses in 2026 at all three. At Aspen the MS3 ridge (10.74) did slightly better than the chosen lasso.
+- Saved `data/processed/ms4_{cv_results,validation_scores,test_scores}.csv` and `figures/ms4_*.png`. Wrote the §7 interpretations from these outputs.

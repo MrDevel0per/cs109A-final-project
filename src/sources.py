@@ -25,12 +25,15 @@ def station_metadata() -> list[dict]:
                   name="stations_candidates_elements")
 
 
-def snotel_daily(trip: str) -> pd.DataFrame:
-    """Full period of record for one station, as a long table (parse.snotel_to_long); source units, nothing filtered."""
+def snotel_daily(trip: str, period: tuple[str, str] = sites.SNOTEL_PERIOD, **fetch_options) -> pd.DataFrame:
+    """Daily station observations as a long table in source units, with optional date bounds."""
     p = {"stationTriplets": trip, "elements": ",".join(sites.SNOTEL_ELEMENTS), "duration": "DAILY",
-         "beginDate": sites.SNOTEL_PERIOD[0], "endDate": sites.SNOTEL_PERIOD[1], "periodRef": "END",
+         "beginDate": period[0], "endDate": period[1], "periodRef": "END",
          "returnFlags": "true", "returnOriginalValues": "true", "returnSuspectData": "true"}
-    return parse.snotel_to_long(snotel("data", p, name=f"daily_{trip.replace(':', '_')}"))
+    name = f"daily_{trip.replace(':', '_')}"
+    if period != sites.SNOTEL_PERIOD:
+        name += f"_{period[0]}_{period[1]}"
+    return parse.snotel_to_long(snotel("data", p, name=name, **fetch_options))
 
 
 # ---- Open-Meteo --------------------------------------------------------------------------------------------------

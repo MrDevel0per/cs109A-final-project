@@ -497,8 +497,17 @@ ordered submission notebook; A-01 for no further test-winter scoring; A-03 found
 **Why:** the full calendar preserves October coverage. Matched dates separate changes in forecasts from changes in which dates can be scored. The archived API responses contain original values, with no historical record of release timing.
 **Evidence:** `DATA_SOURCES.md` §9 gives the row counts, scores and original-reading rules.
 
+## D-053 — Freeze the final protocol and score the test winters once
+**Date:** 2026-12-08 (Owen; MS4 notebook §5 and §7)
+**Context:** MS4 needs final test results. Two items were open: which forecast to use where no model beats the reference on validation, and the snow-input policy (D-052).
+**Options:** (a) at Brighton, use the reference, since ridge is 0.04 cm worse on validation; (b) keep the D-050 rule, which picks the best *model* on validation. For snow inputs: NRCS-edited values, or original readings with our own spike filter.
+**Decision:**
+- Keep the D-050 rule: lasso at Aspen, ridge at Brighton and Heavenly, each with the hyperparameters chosen by whole-winter CV on the training winters, refit on all winters through 2020.
+- Snow inputs stay the NRCS-edited values. The original-readings run (D-052) is reported as a robustness check.
+- Score 2021–2026 once, with the MS4 notebook as of this date.
+**Why:** at Brighton the validation gap (0.04 cm) is far smaller than ridge's winter-to-winter swings (up to 1.6 cm), and ridge beat the reference by 0.53 cm in CV (21.53 vs. 22.06 cm). Across both checks it has the better chance of improving on the reference. On matched dates the original readings changed validation MAE by +0.03 / −0.86 / −0.03 cm (D-052), so the edits give the models no advantage.
+
 ---
 
 ## Open (not yet decided)
-- Choose the snow input policy for the final models. Compare the D-052 checks before freezing the evaluation protocol.
 - **Report a shorter horizon too?** (question for our TF, ms3 notebook §4.5).

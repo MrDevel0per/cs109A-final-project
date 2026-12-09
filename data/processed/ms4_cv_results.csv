@@ -1,0 +1,196 @@
+resort,model,params,cv_mae
+Aspen,Reference,{},12.287869806133854
+Aspen,Ridge,{'ridge__alpha': np.float64(0.1)},13.660716002862149
+Aspen,Ridge,{'ridge__alpha': np.float64(0.1778279410038923)},13.647209544923886
+Aspen,Ridge,{'ridge__alpha': np.float64(0.31622776601683794)},13.621613353511217
+Aspen,Ridge,{'ridge__alpha': np.float64(0.5623413251903491)},13.575281830582242
+Aspen,Ridge,{'ridge__alpha': np.float64(1.0)},13.491568016999457
+Aspen,Ridge,{'ridge__alpha': np.float64(1.7782794100389228)},13.372996898758856
+Aspen,Ridge,{'ridge__alpha': np.float64(3.1622776601683795)},13.223387464933642
+Aspen,Ridge,{'ridge__alpha': np.float64(5.623413251903491)},13.053879655389043
+Aspen,Ridge,{'ridge__alpha': np.float64(10.0)},12.891933660482811
+Aspen,Ridge,{'ridge__alpha': np.float64(17.78279410038923)},12.741133447078173
+Aspen,Ridge,{'ridge__alpha': np.float64(31.622776601683793)},12.60564969755644
+Aspen,Ridge,{'ridge__alpha': np.float64(56.23413251903491)},12.496223918377135
+Aspen,Ridge,{'ridge__alpha': np.float64(100.0)},12.379816994488419
+Aspen,Ridge,{'ridge__alpha': np.float64(177.82794100389228)},12.260842716692638
+Aspen,Ridge,{'ridge__alpha': np.float64(316.22776601683796)},12.159216581762179
+Aspen,Ridge,{'ridge__alpha': np.float64(562.341325190349)},12.074622318470077
+Aspen,Ridge,{'ridge__alpha': np.float64(1000.0)},12.020532477455752
+Aspen,Ridge,{'ridge__alpha': np.float64(1778.2794100389228)},11.995571251862192
+Aspen,Ridge,{'ridge__alpha': np.float64(3162.2776601683795)},11.992424278689814
+Aspen,Ridge,{'ridge__alpha': np.float64(5623.413251903491)},12.017239714171572
+Aspen,Ridge,{'ridge__alpha': np.float64(10000.0)},12.060687631068395
+Aspen,Ridge,{'ridge__alpha': np.float64(17782.794100389227)},12.11279314522626
+Aspen,Ridge,{'ridge__alpha': np.float64(31622.776601683792)},12.161232324867797
+Aspen,Ridge,{'ridge__alpha': np.float64(56234.13251903491)},12.20160321112927
+Aspen,Ridge,{'ridge__alpha': np.float64(100000.0)},12.231404778196332
+Aspen,Lasso,{'lasso__alpha': np.float64(0.01)},13.64771437089513
+Aspen,Lasso,{'lasso__alpha': np.float64(0.01778279410038923)},13.546561686611767
+Aspen,Lasso,{'lasso__alpha': np.float64(0.03162277660168379)},13.370553516654152
+Aspen,Lasso,{'lasso__alpha': np.float64(0.05623413251903491)},13.048107196489923
+Aspen,Lasso,{'lasso__alpha': np.float64(0.1)},12.610053650764439
+Aspen,Lasso,{'lasso__alpha': np.float64(0.1778279410038923)},12.197228360989866
+Aspen,Lasso,{'lasso__alpha': np.float64(0.31622776601683794)},12.111382814520278
+Aspen,Lasso,{'lasso__alpha': np.float64(0.5623413251903491)},12.020136475678429
+Aspen,Lasso,{'lasso__alpha': np.float64(1.0)},11.982174840317345
+Aspen,Lasso,{'lasso__alpha': np.float64(1.7782794100389228)},12.052533103260402
+Aspen,Lasso,{'lasso__alpha': np.float64(3.1622776601683795)},12.278800417732791
+Aspen,Lasso,{'lasso__alpha': np.float64(5.623413251903491)},12.279167854743957
+Aspen,Lasso,{'lasso__alpha': np.float64(10.0)},12.279167854743957
+Aspen,Lasso,{'lasso__alpha': np.float64(17.78279410038923)},12.279167854743957
+Aspen,Lasso,{'lasso__alpha': np.float64(31.622776601683793)},12.279167854743957
+Aspen,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 5}",11.767114627061876
+Aspen,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 20}",11.683265118852114
+Aspen,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 50}",11.652341823740173
+Aspen,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 5}",12.058827687958676
+Aspen,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 20}",11.918070902370939
+Aspen,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 50}",11.809847864718257
+Aspen,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 5}",11.662447611767139
+Aspen,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 20}",11.508589290770566
+Aspen,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 50}",11.5350575860699
+Aspen,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 5}",11.855289675505148
+Aspen,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 20}",11.73035554466416
+Aspen,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 50}",11.720934480843678
+Aspen,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 5}",11.585864579828257
+Aspen,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 20}",11.503744095358112
+Aspen,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 50}",11.527225968274795
+Aspen,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 5}",11.820499820576234
+Aspen,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 20}",11.717291377456045
+Aspen,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 50}",11.720936669840924
+Aspen,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 5}",11.578482344819012
+Aspen,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 20}",11.494384313287597
+Aspen,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 50}",11.527225968274795
+Aspen,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 5}",11.820639716745632
+Aspen,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 20}",11.716332567140087
+Aspen,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 50}",11.720936669840924
+Brighton,Reference,{},22.064373561184375
+Brighton,Ridge,{'ridge__alpha': np.float64(0.1)},24.323800922920544
+Brighton,Ridge,{'ridge__alpha': np.float64(0.1778279410038923)},24.31229865825822
+Brighton,Ridge,{'ridge__alpha': np.float64(0.31622776601683794)},24.293230978033655
+Brighton,Ridge,{'ridge__alpha': np.float64(0.5623413251903491)},24.262108568378263
+Brighton,Ridge,{'ridge__alpha': np.float64(1.0)},24.210975637997528
+Brighton,Ridge,{'ridge__alpha': np.float64(1.7782794100389228)},24.13103648695857
+Brighton,Ridge,{'ridge__alpha': np.float64(3.1622776601683795)},24.011515838061552
+Brighton,Ridge,{'ridge__alpha': np.float64(5.623413251903491)},23.846157869609833
+Brighton,Ridge,{'ridge__alpha': np.float64(10.0)},23.645548789272773
+Brighton,Ridge,{'ridge__alpha': np.float64(17.78279410038923)},23.418733556960074
+Brighton,Ridge,{'ridge__alpha': np.float64(31.622776601683793)},23.19086549032816
+Brighton,Ridge,{'ridge__alpha': np.float64(56.23413251903491)},22.969220327903603
+Brighton,Ridge,{'ridge__alpha': np.float64(100.0)},22.75304374718305
+Brighton,Ridge,{'ridge__alpha': np.float64(177.82794100389228)},22.53135516882542
+Brighton,Ridge,{'ridge__alpha': np.float64(316.22776601683796)},22.296925696965424
+Brighton,Ridge,{'ridge__alpha': np.float64(562.341325190349)},22.070183553316532
+Brighton,Ridge,{'ridge__alpha': np.float64(1000.0)},21.869624447339618
+Brighton,Ridge,{'ridge__alpha': np.float64(1778.2794100389228)},21.70799815659476
+Brighton,Ridge,{'ridge__alpha': np.float64(3162.2776601683795)},21.597062269969893
+Brighton,Ridge,{'ridge__alpha': np.float64(5623.413251903491)},21.53785856909901
+Brighton,Ridge,{'ridge__alpha': np.float64(10000.0)},21.534261961236247
+Brighton,Ridge,{'ridge__alpha': np.float64(17782.794100389227)},21.593049048606225
+Brighton,Ridge,{'ridge__alpha': np.float64(31622.776601683792)},21.69111307697786
+Brighton,Ridge,{'ridge__alpha': np.float64(56234.13251903491)},21.795505265476436
+Brighton,Ridge,{'ridge__alpha': np.float64(100000.0)},21.889881245458884
+Brighton,Lasso,{'lasso__alpha': np.float64(0.01)},24.243098329624836
+Brighton,Lasso,{'lasso__alpha': np.float64(0.01778279410038923)},24.1502048232174
+Brighton,Lasso,{'lasso__alpha': np.float64(0.03162277660168379)},23.983471422998605
+Brighton,Lasso,{'lasso__alpha': np.float64(0.05623413251903491)},23.652118273456512
+Brighton,Lasso,{'lasso__alpha': np.float64(0.1)},23.284126061150786
+Brighton,Lasso,{'lasso__alpha': np.float64(0.1778279410038923)},23.00525661915982
+Brighton,Lasso,{'lasso__alpha': np.float64(0.31622776601683794)},22.75236440082963
+Brighton,Lasso,{'lasso__alpha': np.float64(0.5623413251903491)},22.264246947532502
+Brighton,Lasso,{'lasso__alpha': np.float64(1.0)},21.634476963412574
+Brighton,Lasso,{'lasso__alpha': np.float64(1.7782794100389228)},21.515286287764773
+Brighton,Lasso,{'lasso__alpha': np.float64(3.1622776601683795)},21.59561702226608
+Brighton,Lasso,{'lasso__alpha': np.float64(5.623413251903491)},21.87593421633818
+Brighton,Lasso,{'lasso__alpha': np.float64(10.0)},22.0802058510535
+Brighton,Lasso,{'lasso__alpha': np.float64(17.78279410038923)},22.0802058510535
+Brighton,Lasso,{'lasso__alpha': np.float64(31.622776601683793)},22.0802058510535
+Brighton,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 5}",21.557518366780492
+Brighton,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 20}",21.584306019387718
+Brighton,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 50}",21.584406030102087
+Brighton,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 5}",21.66871509242676
+Brighton,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 20}",21.68279826935132
+Brighton,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 50}",21.760489614597024
+Brighton,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 5}",22.148615058719873
+Brighton,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 20}",22.17850360759748
+Brighton,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 50}",22.032855496670305
+Brighton,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 5}",22.261037792916902
+Brighton,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 20}",22.331062688321516
+Brighton,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 50}",22.27878198406041
+Brighton,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 5}",22.49258925979553
+Brighton,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 20}",22.397845646559194
+Brighton,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 50}",22.09071293700095
+Brighton,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 5}",22.559523359857053
+Brighton,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 20}",22.477936639494594
+Brighton,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 50}",22.342854411871365
+Brighton,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 5}",22.603123377594407
+Brighton,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 20}",22.376357912967865
+Brighton,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 50}",22.088683249806593
+Brighton,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 5}",22.67652500248559
+Brighton,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 20}",22.505932957167712
+Brighton,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 50}",22.345216385963283
+Heavenly,Reference,{},30.027985739091385
+Heavenly,Ridge,{'ridge__alpha': np.float64(0.1)},32.57135857746927
+Heavenly,Ridge,{'ridge__alpha': np.float64(0.1778279410038923)},32.55650630954556
+Heavenly,Ridge,{'ridge__alpha': np.float64(0.31622776601683794)},32.53560763896853
+Heavenly,Ridge,{'ridge__alpha': np.float64(0.5623413251903491)},32.505291461628055
+Heavenly,Ridge,{'ridge__alpha': np.float64(1.0)},32.46304717163861
+Heavenly,Ridge,{'ridge__alpha': np.float64(1.7782794100389228)},32.41278200972366
+Heavenly,Ridge,{'ridge__alpha': np.float64(3.1622776601683795)},32.35265313451948
+Heavenly,Ridge,{'ridge__alpha': np.float64(5.623413251903491)},32.26900967046494
+Heavenly,Ridge,{'ridge__alpha': np.float64(10.0)},32.135545363863734
+Heavenly,Ridge,{'ridge__alpha': np.float64(17.78279410038923)},31.931991707464228
+Heavenly,Ridge,{'ridge__alpha': np.float64(31.622776601683793)},31.679922803981405
+Heavenly,Ridge,{'ridge__alpha': np.float64(56.23413251903491)},31.406109465198966
+Heavenly,Ridge,{'ridge__alpha': np.float64(100.0)},31.138351686076362
+Heavenly,Ridge,{'ridge__alpha': np.float64(177.82794100389228)},30.88320986722072
+Heavenly,Ridge,{'ridge__alpha': np.float64(316.22776601683796)},30.676913208629905
+Heavenly,Ridge,{'ridge__alpha': np.float64(562.341325190349)},30.507937427873003
+Heavenly,Ridge,{'ridge__alpha': np.float64(1000.0)},30.348239844338046
+Heavenly,Ridge,{'ridge__alpha': np.float64(1778.2794100389228)},30.19251795605827
+Heavenly,Ridge,{'ridge__alpha': np.float64(3162.2776601683795)},30.07012099482359
+Heavenly,Ridge,{'ridge__alpha': np.float64(5623.413251903491)},29.98532685490888
+Heavenly,Ridge,{'ridge__alpha': np.float64(10000.0)},29.9364636882666
+Heavenly,Ridge,{'ridge__alpha': np.float64(17782.794100389227)},29.91902804505055
+Heavenly,Ridge,{'ridge__alpha': np.float64(31622.776601683792)},29.92681024765771
+Heavenly,Ridge,{'ridge__alpha': np.float64(56234.13251903491)},29.94737628492903
+Heavenly,Ridge,{'ridge__alpha': np.float64(100000.0)},29.969594480732486
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.01)},32.583938364474754
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.01778279410038923)},32.57840166754968
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.03162277660168379)},32.571309451242335
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.05623413251903491)},32.48132155137914
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.1)},32.37222108965462
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.1778279410038923)},32.04954990399112
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.31622776601683794)},31.269041872907472
+Heavenly,Lasso,{'lasso__alpha': np.float64(0.5623413251903491)},30.428838656380282
+Heavenly,Lasso,{'lasso__alpha': np.float64(1.0)},30.21870803886056
+Heavenly,Lasso,{'lasso__alpha': np.float64(1.7782794100389228)},29.935618878496264
+Heavenly,Lasso,{'lasso__alpha': np.float64(3.1622776601683795)},29.851452794920995
+Heavenly,Lasso,{'lasso__alpha': np.float64(5.623413251903491)},30.099554043219463
+Heavenly,Lasso,{'lasso__alpha': np.float64(10.0)},30.02279241667199
+Heavenly,Lasso,{'lasso__alpha': np.float64(17.78279410038923)},30.02279241667199
+Heavenly,Lasso,{'lasso__alpha': np.float64(31.622776601683793)},30.02279241667199
+Heavenly,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 5}",29.39059213393706
+Heavenly,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 20}",29.343127656963066
+Heavenly,Random forest,"{'max_depth': 4, 'max_features': 0.33, 'min_samples_leaf': 50}",29.489406737009308
+Heavenly,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 5}",29.71861474740873
+Heavenly,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 20}",29.694343674229202
+Heavenly,Random forest,"{'max_depth': 4, 'max_features': 1.0, 'min_samples_leaf': 50}",29.945028686605376
+Heavenly,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 5}",29.792584834241147
+Heavenly,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 20}",29.78324274334575
+Heavenly,Random forest,"{'max_depth': 8, 'max_features': 0.33, 'min_samples_leaf': 50}",29.72809706581166
+Heavenly,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 5}",30.735078976051522
+Heavenly,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 20}",30.850798843669292
+Heavenly,Random forest,"{'max_depth': 8, 'max_features': 1.0, 'min_samples_leaf': 50}",30.59566449416103
+Heavenly,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 5}",29.899535318217147
+Heavenly,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 20}",29.912067505824588
+Heavenly,Random forest,"{'max_depth': 12, 'max_features': 0.33, 'min_samples_leaf': 50}",29.772744153738586
+Heavenly,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 5}",30.963506571275467
+Heavenly,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 20}",30.97187323183856
+Heavenly,Random forest,"{'max_depth': 12, 'max_features': 1.0, 'min_samples_leaf': 50}",30.615352612568124
+Heavenly,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 5}",30.075763215787514
+Heavenly,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 20}",29.969444408740532
+Heavenly,Random forest,"{'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 50}",29.77627399517155
+Heavenly,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 5}",31.057228023305083
+Heavenly,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 20}",30.99839159540296
+Heavenly,Random forest,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 50}",30.615499040713352

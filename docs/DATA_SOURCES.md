@@ -429,3 +429,32 @@ The initial lag used dates in the modelling table, which starts October 2 each w
 For the originals check, the station inputs are `SNWD_nrcs_orig` and `WTEQ_nrcs_orig` in source inches. Depth in [−4, 0) is set to zero. We discard depth outside [−4, 400] and SWE outside [0, 100]. When same-day accepted depth is available, SWE of at least 1 inch that exceeds depth is discarded. Depth and SWE are checked against the median of their last seven accepted readings. Deviations above 40 and 15 inches respectively are dropped, with at least two accepted readings required and a reset after more than 30 days. This rule can accept a prolonged error after the reset. Both snow checks carry accepted readings forward for up to three days. The originals run rebuilds all nine retained SNOTEL predictors, including depth and SWE peaks, while evaluation targets and training climatology use the main NRCS series.
 
 To reproduce the input tables from the cached requests defined in `src/sources.py`, run `uv run python scripts/package_ms3.py` from the repo root. Then run all cells of `notebooks/ms3.ipynb`. Section 4 gives the fit code, counts and scores. The 2021–2026 test winters are absent from the notebook data.
+
+## 10. Aspen live forecast inputs (2026-12-06)
+
+The six exact request URLs and response hashes are in [the raw manifest](../data/raw/MANIFEST.csv), in the
+2026-12-06T19:00:01+00:00 rows (four `live_20261206_*` and two `daily_*_2026-10-01_2026-12-05`).
+All six returned HTTP 200. AWDB's Dec 5 end-of-day SNWD/WTEQ (inches, QC flag V for both) were 16/3.2
+at Kiln and 19/3.7 at Brumley. The fixed composite depth was 17.5 inches (44.45 cm). For both stations
+and both pinned Open-Meteo products (Kiln elevation 2929 m, Brumley 3222 m), Oct 1 through Nov 29
+was complete but every Nov 30 field was null. Nov 30 is the five-day-lag weather date for Dec 5.
+
+Reproduce the Jan 4 forecast offline with
+`SNOWPREDICT_OFFLINE=1 uv run python scripts/aspen_forecast.py 2026-12-06`.
+The script used the MS3 calendar/SNOTEL-only ridge sensitivity fit rather than substituting weather from
+a different model or issuing a forecast on an older snow observation. Its 2017–2020 Aspen validation MAE
+was 14.38 cm on 725 rows. The point forecast was 67.79 cm, versus 66.71 cm for the training-only
+seasonal average and 69.99 cm for the persistence-plus-seasonal-change reference. These are station
+composite depths, not resort base depths or trail conditions.
+
+## 11. Context for the 2017 validation winter (2026-12-08)
+
+The MS4 notebook (§5) explains why most models lose to the reference in 2017. Resort-reported 2016–17 snowfall from OnTheSnow, read 2026-12-08:
+
+| Resort | 2016–17 | Average listed | Page |
+|---|---|---|---|
+| Aspen Snowmass | 319 in | 280 in | https://www.onthesnow.com/colorado/aspen-snowmass/historical-snowfall |
+| Brighton | 518 in | 394 in | https://www.onthesnow.com/utah/brighton-resort/historical-snowfall |
+| Heavenly | 620 in | 249 in | https://www.onthesnow.com/california/heavenly-mountain-resort/historical-snowfall |
+
+These are resort-reported figures (see §3 on why we do not use them as data), cited for context only. The SNOTEL composites agree on the ranking. Peak measured depth in 2017 was 124 cm at Aspen (training-winter median 116 cm; 6th of 17 winters to 2020), 234 cm at Brighton (median 183 cm; 4th of 23) and 371 cm at Heavenly (median 196 cm; 1st of 21). Computed from `data/processed/snotel_clean.parquet` with `modeltable.resort_snotel`, measured days only, maximum depth per winter.
