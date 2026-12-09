@@ -1,0 +1,19 @@
+,,MAE,RMSE,bias,R2
+Aspen,Climatology,16.8667,20.4145,-4.9075,0.6939
+Aspen,Persistence,24.1107,28.7175,-13.3271,0.3942
+Aspen,Reference,12.5362,16.2244,-1.3474,0.8067
+Aspen,Ridge,12.5399,16.1844,-0.9472,0.8076
+Aspen,Lasso,12.2910,15.7734,-1.3882,0.8173
+Aspen,Random forest,13.4091,17.3718,-0.8164,0.7783
+Brighton,Climatology,28.1239,34.8556,-6.0836,0.6794
+Brighton,Persistence,31.6677,40.3648,-22.6148,0.5700
+Brighton,Reference,18.6505,23.9633,-2.1526,0.8485
+Brighton,Ridge,18.6928,23.8358,-2.5293,0.8501
+Brighton,Lasso,18.7635,23.8925,-2.5596,0.8493
+Brighton,Random forest,19.7331,25.0975,-2.6127,0.8338
+Heavenly,Climatology,56.5471,79.2428,-23.2319,0.3544
+Heavenly,Persistence,44.0489,61.2550,-28.7388,0.6142
+Heavenly,Reference,36.1834,49.1767,-10.3035,0.7514
+Heavenly,Ridge,36.0679,49.6546,-11.9976,0.7465
+Heavenly,Lasso,36.3100,49.6338,-11.7383,0.7467
+Heavenly,Random forest,37.3033,50.8244,-10.5184,0.7344

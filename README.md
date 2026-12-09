@@ -43,6 +43,7 @@ Every external request goes through `src/lineage.py`, which:
 | `docs/CODE_AUDIT.md` | correctness audit, requirement gaps, and recommended simplifications |
 | `AGENTS.md` | working rules for humans and AI assistants in this repo |
 | `notebooks/snowpredict.ipynb` | the Milestone 2 notebook: getting, understanding and cleaning the data, the modelling table, the revised question |
+| `cs1090a_ms4_main_group37.ipynb` | the Milestone 4 main notebook: tunes, validates and tests the final models from `data/processed/`; dependencies in `requirements.txt` |
 | `notebooks/ms3.ipynb` | the Milestone 3 notebook: EDA of the modelling table, the ridge baseline, validation results, the modelling pipeline (D-045) |
 
 Docs written before 2026-11-10 cite "notebook 01 / 01b / 02 / 03"; those exploratory notebooks were merged into

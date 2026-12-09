@@ -1,0 +1,16 @@
+,,MAE,RMSE,bias,R2
+Aspen,Climatology,14.0474,21.6688,7.3427,0.5781
+Aspen,Persistence,22.3973,26.3420,-10.5315,0.3765
+Aspen,Reference,11.2962,14.3685,1.8918,0.8145
+Aspen,Milestone 3 baseline,10.7439,13.7635,2.5522,0.8298
+Aspen,Final model,10.8067,13.8401,2.5102,0.8279
+Brighton,Climatology,36.5291,47.5024,9.1401,0.4494
+Brighton,Persistence,34.0014,42.7690,-17.6912,0.5536
+Brighton,Reference,23.2544,30.4125,3.1615,0.7743
+Brighton,Milestone 3 baseline,22.6255,29.5218,3.4257,0.7873
+Brighton,Final model,22.6255,29.5218,3.4257,0.7873
+Heavenly,Climatology,50.9565,73.2263,4.9761,0.2956
+Heavenly,Persistence,41.8200,56.5514,-16.8033,0.5799
+Heavenly,Reference,31.5223,42.4437,3.9982,0.7633
+Heavenly,Milestone 3 baseline,31.2958,41.8158,4.1254,0.7703
+Heavenly,Final model,31.2958,41.8158,4.1254,0.7703

@@ -6,54 +6,54 @@ y,target,SNOTEL,snow depth at target_date (Aspen: Kiln+Brumley composite),cm
 y_measured,target,SNOTEL,"True if y is measured (not imputed, all members present): ONLY these rows are labels/truth",bool
 winter,label,—,season-end year of target_date (== that of issue_date),
 split,label,—,"train (≤2016) / val (2017–2020) / test (2021–2026), D-032",
-dowy,calendar,—,"days since Oct 1 of the water year, at issue date t",d
-target_dowy,calendar,—,dowy + 30 (the target's day of season; used to look up climatology),d
-doy_sin,calendar,—,sin/cos of 2π·day-of-year/365.25,—
-doy_cos,calendar,—,sin/cos of 2π·day-of-year/365.25,—
-snwd_t,snow state,SNOTEL,snow depth at end of day t (cleaned; ≤3-day causal fill allowed),cm
-wteq_t,snow state,SNOTEL,snow-water equivalent at end of day t,cm
-snwd_t_imputed,snow state,SNOTEL,1 if snwd_t was forward-filled (D-022),0/1
-d_snwd_7,snow state,SNOTEL,snwd_t − snwd_(t−7),cm
-d_wteq_7,snow state,SNOTEL,wteq_t − wteq_(t−7),cm
-prcp_sum_7,snow state,SNOTEL,"station precipitation, sum over t−7+1..t (strict)",mm
-d_snwd_30,snow state,SNOTEL,snwd_t − snwd_(t−30),cm
-d_wteq_30,snow state,SNOTEL,wteq_t − wteq_(t−30),cm
-prcp_sum_30,snow state,SNOTEL,"station precipitation, sum over t−30+1..t (strict)",mm
-snwd_peak_wy,snow state,SNOTEL,season maximum from Oct 1 to t,cm
-wteq_peak_wy,snow state,SNOTEL,season maximum from Oct 1 to t,cm
-tmax_t,"weather, day t",ERA5,day-t temperature,°C
-tmin_t,"weather, day t",ERA5,day-t temperature,°C
-tmean_t,"weather, day t",ERA5,day-t temperature,°C
-snowfall_t,"weather, day t",ERA5,day-t snowfall,cm
-precip_t,"weather, day t",ERA5,day-t precipitation,mm
-precip_sum_7,"weather, trailing",ERA5,"precipitation, sum over t−7+1..t",mm
-snowfall_sum_7,"weather, trailing",ERA5,"snowfall, sum over t−7+1..t",cm
-sun_h_sum_7,"weather, trailing",ERA5,"sunshine hours, sum over t−7+1..t",h
-pdd_sum_7,"weather, trailing",ERA5,"positive degree-days Σ max(tmean, 0) over t−7+1..t (melt proxy)",°C·d
-tmean_mean_7,"weather, trailing",ERA5,"temperature, mean over t−7+1..t",°C
-tmax_mean_7,"weather, trailing",ERA5,"temperature, mean over t−7+1..t",°C
-tmin_mean_7,"weather, trailing",ERA5,"temperature, mean over t−7+1..t",°C
-wind_max_mean_7,"weather, trailing",ERA5,"daily max wind, mean over t−7+1..t",km/h
-cloud_mean_7,"weather, trailing",ERA5,"cloud cover / relative humidity, mean over t−7+1..t",%
-rh_mean_7,"weather, trailing",ERA5,"cloud cover / relative humidity, mean over t−7+1..t",%
-pmsl_mean_7,"weather, trailing",ERA5,"sea-level pressure, mean over t−7+1..t",hPa
-precip_sum_30,"weather, trailing",ERA5,"precipitation, sum over t−30+1..t",mm
-snowfall_sum_30,"weather, trailing",ERA5,"snowfall, sum over t−30+1..t",cm
-sun_h_sum_30,"weather, trailing",ERA5,"sunshine hours, sum over t−30+1..t",h
-pdd_sum_30,"weather, trailing",ERA5,"positive degree-days Σ max(tmean, 0) over t−30+1..t (melt proxy)",°C·d
-tmean_mean_30,"weather, trailing",ERA5,"temperature, mean over t−30+1..t",°C
-tmax_mean_30,"weather, trailing",ERA5,"temperature, mean over t−30+1..t",°C
-tmin_mean_30,"weather, trailing",ERA5,"temperature, mean over t−30+1..t",°C
-wind_max_mean_30,"weather, trailing",ERA5,"daily max wind, mean over t−30+1..t",km/h
-cloud_mean_30,"weather, trailing",ERA5,"cloud cover / relative humidity, mean over t−30+1..t",%
-rh_mean_30,"weather, trailing",ERA5,"cloud cover / relative humidity, mean over t−30+1..t",%
-pmsl_mean_30,"weather, trailing",ERA5,"sea-level pressure, mean over t−30+1..t",hPa
-pmsl_t,"weather, day t",ERA5,day-t mean sea-level pressure,hPa
-d_pmsl_3,"weather, day t",ERA5,pressure tendency pmsl_t − pmsl_(t−3),hPa
-snowfall_wy,"weather, season-to-date",ERA5,"snowfall, running total from Oct 1 to t",cm
-precip_wy,"weather, season-to-date",ERA5,"precipitation, running total from Oct 1 to t",mm
-pdd_wy,"weather, season-to-date",ERA5,"positive degree-days, running total from Oct 1 to t",°C·d
-land_sd_t,reanalysis snow,ERA5-Land,"modelled snow depth on day t (feature only, never truth)",cm
-d_land_sd_7,reanalysis snow,ERA5-Land,land_sd_t − land_sd_(t−7),cm
-d_land_sd_30,reanalysis snow,ERA5-Land,land_sd_t − land_sd_(t−30),cm
-land_tmean_mean_7,reanalysis snow,ERA5-Land,7-day mean ERA5-Land temperature (0.1° grid),°C
+dowy,calendar,—,days since October 1 on the issue date,days
+target_dowy,calendar,—,days since October 1 on the target date; used only to look up the climatology,days
+doy_sin,calendar,—,sine of the day of the year,—
+doy_cos,calendar,—,cosine of the day of the year,—
+snwd_t,snow state,SNOTEL,station snow depth at the end of the issue date; gaps of up to 3 days use the last reading,cm
+wteq_t,snow state,SNOTEL,"snow-water equivalent on the issue date, the depth of water held in the snowpack",cm
+snwd_t_imputed,snow state,SNOTEL,"1 if the issue date's snow depth was filled from an earlier reading, else 0",0/1
+d_snwd_7,snow state,SNOTEL,change in snow depth over the past 7 days,cm
+d_wteq_7,snow state,SNOTEL,change in snow-water equivalent over the past 7 days,cm
+prcp_sum_7,snow state,SNOTEL,station gauge precipitation over the past 7 days; not used in the models (D-046),mm
+d_snwd_30,snow state,SNOTEL,change in snow depth over the past 30 days,cm
+d_wteq_30,snow state,SNOTEL,change in snow-water equivalent over the past 30 days,cm
+prcp_sum_30,snow state,SNOTEL,station gauge precipitation over the past 30 days; not used in the models (D-046),mm
+snwd_peak_wy,snow state,SNOTEL,deepest snow depth since October 1,cm
+wteq_peak_wy,snow state,SNOTEL,largest snow-water equivalent since October 1,cm
+tmax_t,"weather, day t",ERA5,daily high temperature on the issue date,°C
+tmin_t,"weather, day t",ERA5,daily low temperature on the issue date,°C
+tmean_t,"weather, day t",ERA5,daily average temperature on the issue date,°C
+snowfall_t,"weather, day t",ERA5,snowfall on the issue date,cm
+precip_t,"weather, day t",ERA5,"precipitation on the issue date, as liquid water",mm
+precip_sum_7,"weather, trailing",ERA5,precipitation over the past 7 days,mm
+snowfall_sum_7,"weather, trailing",ERA5,snowfall over the past 7 days,cm
+sun_h_sum_7,"weather, trailing",ERA5,hours of sunshine over the past 7 days,h
+pdd_sum_7,"weather, trailing",ERA5,"sum of daily average temperatures above 0 °C over the past 7 days, a common measure of melt",°C·days
+tmean_mean_7,"weather, trailing",ERA5,average daily temperature over the past 7 days,°C
+tmax_mean_7,"weather, trailing",ERA5,average daily high over the past 7 days,°C
+tmin_mean_7,"weather, trailing",ERA5,average daily low over the past 7 days,°C
+wind_max_mean_7,"weather, trailing",ERA5,average daily peak wind speed over the past 7 days,km/h
+cloud_mean_7,"weather, trailing",ERA5,average cloud cover over the past 7 days,%
+rh_mean_7,"weather, trailing",ERA5,average relative humidity over the past 7 days,%
+pmsl_mean_7,"weather, trailing",ERA5,average sea-level pressure over the past 7 days,hPa
+precip_sum_30,"weather, trailing",ERA5,precipitation over the past 30 days,mm
+snowfall_sum_30,"weather, trailing",ERA5,snowfall over the past 30 days,cm
+sun_h_sum_30,"weather, trailing",ERA5,hours of sunshine over the past 30 days,h
+pdd_sum_30,"weather, trailing",ERA5,"sum of daily average temperatures above 0 °C over the past 30 days, a common measure of melt",°C·days
+tmean_mean_30,"weather, trailing",ERA5,average daily temperature over the past 30 days,°C
+tmax_mean_30,"weather, trailing",ERA5,average daily high over the past 30 days,°C
+tmin_mean_30,"weather, trailing",ERA5,average daily low over the past 30 days,°C
+wind_max_mean_30,"weather, trailing",ERA5,average daily peak wind speed over the past 30 days,km/h
+cloud_mean_30,"weather, trailing",ERA5,average cloud cover over the past 30 days,%
+rh_mean_30,"weather, trailing",ERA5,average relative humidity over the past 30 days,%
+pmsl_mean_30,"weather, trailing",ERA5,average sea-level pressure over the past 30 days,hPa
+pmsl_t,"weather, day t",ERA5,sea-level pressure on the issue date,hPa
+d_pmsl_3,"weather, day t",ERA5,change in sea-level pressure over the past 3 days,hPa
+snowfall_wy,"weather, season-to-date",ERA5,snowfall since October 1,cm
+precip_wy,"weather, season-to-date",ERA5,precipitation since October 1,mm
+pdd_wy,"weather, season-to-date",ERA5,sum of daily average temperatures above 0 °C since October 1,°C·days
+land_sd_t,reanalysis snow,ERA5-Land,"snow depth on the issue date as estimated by ERA5-Land; a model estimate, never used as truth",cm
+d_land_sd_7,reanalysis snow,ERA5-Land,change in ERA5-Land snow depth over the past 7 days,cm
+d_land_sd_30,reanalysis snow,ERA5-Land,change in ERA5-Land snow depth over the past 30 days,cm
+land_tmean_mean_7,reanalysis snow,ERA5-Land,"average daily temperature over the past 7 days from ERA5-Land, which has a finer grid than ERA5",°C
